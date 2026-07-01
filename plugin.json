@@ -1,0 +1,47 @@
+{
+  "name": "Etymolt Brand Check",
+  "author": "Etymolt Inc.",
+  "author_uri": "https://etymolt.com",
+  "author_email": "tariq@etymolt.com",
+  "version": "0.1.0",
+  "min_bubble_version": "27.0.0",
+  "categories": ["Utilities", "Data & Analytics", "Verification"],
+  "description": "Verify brand and product names against USPTO trademarks, domain availability, and social handles. Cryptographically signed verdicts.",
+  "long_description": "Etymolt is the verifiable brand-name clearance layer. Every check returns a signed verdict (PROCEED / PROCEED_STRATEGIC / ABANDON) drawn from live US, EU, and UK trademark registers, domain RDAP, and platform handle APIs. Signatures are Ed25519 and independently verifiable at https://www.etymolt.com/verify. This plugin exposes a 'Clear a name' workflow action plus a drop-in 'Verdict Card' visual element. Set your API key once and every workflow can call it.",
+  "homepage_uri": "https://etymolt.com",
+  "docs_uri": "https://etymolt.com/docs/integrations/bubble",
+  "support_uri": "https://etymolt.com/support",
+  "repo_uri": "https://github.com/etymolt/etymolt-bubble",
+  "license": "Apache-2.0",
+  "config_fields": [
+    {
+      "name": "api_key",
+      "label": "Etymolt API Key",
+      "description": "Your Etymolt API key. Get one at https://etymolt.com/dashboard. Stored server-side; never exposed to the browser.",
+      "type": "secret_key",
+      "required": true
+    },
+    {
+      "name": "api_base_url",
+      "label": "API Base URL (optional)",
+      "description": "Override the API endpoint. Leave blank for production (https://api.etymolt.com).",
+      "type": "text",
+      "required": false,
+      "default": "https://api.etymolt.com"
+    },
+    {
+      "name": "default_nice_classes",
+      "label": "Default Nice classes (comma-separated)",
+      "description": "Nice classes used when the workflow action does not specify any. Defaults to 9,42 (software / SaaS).",
+      "type": "text",
+      "required": false,
+      "default": "9,42"
+    }
+  ],
+  "actions": [
+    { "id": "clear_a_name", "path": "actions/clear_a_name" }
+  ],
+  "elements": [
+    { "id": "verdict_card", "path": "elements/verdict_card" }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "clear_a_name",
+  "name": "Clear a name",
+  "display": "Clear a name (Etymolt)",
+  "category": "Data",
+  "description": "Runs an Etymolt brand-name clearance check: USPTO/EUIPO/UKIPO trademarks + domain availability + social handles. Returns a signed verdict (PROCEED / PROCEED_STRATEGIC / ABANDON) plus a public verify link.",
+  "return_type": "object",
+  "runner": "server",
+  "server_side": true,
+  "server_file": "server.js",
+  "fields": [
+    {
+      "name": "name",
+      "caption": "Name",
+      "editor": "DynamicValue",
+      "value": "text",
+      "rank": 1,
+      "optional": false,
+      "description": "The brand or product name to clear. Required."
+    },
+    {
+      "name": "business_description",
+      "caption": "Business description",
+      "editor": "DynamicValue",
+      "value": "text",
+      "rank": 2,
+      "optional": true,
+      "description": "One-line description of what's being built (e.g. 'dev tools SaaS'). Improves class scoping. Optional but strongly recommended."
+    },
+    {
+      "name": "nice_classes",
+      "caption": "Nice classes (comma-separated)",
+      "editor": "DynamicValue",
+      "value": "text",
+      "rank": 3,
+      "optional": true,
+      "description": "Nice classes to check, e.g. '9,42'. If empty, uses the plugin default (9,42 = software/SaaS) or infers from the business description."
+    }
+  ],
+  "return_value": [
+    { "name": "verdict",             "caption": "Verdict",              "value": "text",   "rank": 1,  "description": "One of PROCEED / PROCEED_STRATEGIC / ABANDON." },
+    { "name": "score",               "caption": "Score",                "value": "number", "rank": 2,  "description": "0-100 clearance confidence score." },
+    { "name": "verdict_id",          "caption": "Verdict ID",           "value": "text",   "rank": 3,  "description": "Opaque verdict identifier (e.g. v_5506abc0d1e2f3). Pair with the Verdict Card element." },
+    { "name": "signature_key_id",    "caption": "Signature key ID",     "value": "text",   "rank": 4,  "description": "The Ed25519 public-key ID that signed this verdict. Published at https://www.etymolt.com/.well-known/verdict-keys.json." },
+    { "name": "signature_b64",       "caption": "Signature (base64)",   "value": "text",   "rank": 5,  "description": "The Ed25519 signature over the canonical payload." },
+    { "name": "issued_at",           "caption": "Issued at",            "value": "date",   "rank": 6,  "description": "When Etymolt issued this verdict." },
+    { "name": "valid_until",         "caption": "Valid until",          "value": "date",   "rank": 7,  "description": "Perishability boundary. Re-verify after this." },
+    { "name": "disclaimer",          "caption": "Disclaimer",           "value": "text",   "rank": 8,  "description": "Human-readable disclaimer to render alongside the verdict (not legal advice, perishable, etc.)." },
+    { "name": "findings",            "caption": "Findings",             "value": "text", "list": true, "rank": 9,  "description": "Ordered list of plain-language findings from the check (trademark hits, domain status, handle availability)." },
+    { "name": "verify_url",          "caption": "Verify URL",           "value": "text",   "rank": 10, "description": "Public URL to independently verify this verdict — https://www.etymolt.com/verify#<verdict_id>." },
+    { "name": "trademark_status_us", "caption": "US trademark status",  "value": "text",   "rank": 11, "description": "clear / caution / conflict / unknown" },
+    { "name": "trademark_status_eu", "caption": "EU trademark status",  "value": "text",   "rank": 12, "description": "clear / caution / conflict / unknown" },
+    { "name": "trademark_status_uk", "caption": "UK trademark status",  "value": "text",   "rank": 13, "description": "clear / caution / conflict / unknown" },
+    { "name": "domain_primary",      "caption": "Primary domain",       "value": "text",   "rank": 14, "description": "e.g. klasp.com" },
+    { "name": "domain_status",       "caption": "Domain status",        "value": "text",   "rank": 15, "description": "available / registered_active / registered_parked / unknown" },
+    { "name": "open_handles",        "caption": "Open handles",         "value": "text", "list": true, "rank": 16, "description": "Social platforms where the handle is available (e.g. github, npm)." },
+    { "name": "taken_handles",       "caption": "Taken handles",        "value": "text", "list": true, "rank": 17, "description": "Social platforms where the handle is taken." },
+    { "name": "verdict_json",        "caption": "Full verdict (JSON)",  "value": "text",   "rank": 18, "description": "Full signed verdict envelope as a JSON string. Store this to pass to the Verdict Card element or to persist for later verification." },
+    { "name": "error_code",          "caption": "Error code",           "value": "text",   "rank": 19, "description": "Empty on success. On failure: missing_api_key / missing_name / invalid_api_key / quota_exceeded / rate_limited / http_5xx / malformed_response." },
+    { "name": "error_message",       "caption": "Error message",        "value": "text",   "rank": 20, "description": "Empty on success. Human-readable failure detail." }
+  ]
+}

@@ -1,0 +1,135 @@
+/*
+ * Etymolt Verdict Card — self-contained CSS
+ *
+ * Scoped to `.etymolt-vc` to avoid clashing with Bubble page styles.
+ * initialize.js inlines a minified copy of this file so a Bubble editor
+ * that only accepts the four JS files still gets working styles. Keep the
+ * two copies in sync when editing.
+ */
+
+.etymolt-vc {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.etymolt-vc[data-verdict="PROCEED"] {
+  border-color: #16a34a;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 60%);
+}
+.etymolt-vc[data-verdict="PROCEED_STRATEGIC"] {
+  border-color: #d97706;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 60%);
+}
+.etymolt-vc[data-verdict="ABANDON"] {
+  border-color: #dc2626;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 60%);
+}
+.etymolt-vc[data-state="error"] { border-color: #dc2626; }
+.etymolt-vc[data-state="loading"] { border-color: #e5e7eb; background: #f9fafb; }
+
+.etymolt-vc__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.etymolt-vc__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: #e5e7eb;
+  color: #374151;
+}
+.etymolt-vc[data-verdict="PROCEED"] .etymolt-vc__badge { background: #16a34a; color: #fff; }
+.etymolt-vc[data-verdict="PROCEED_STRATEGIC"] .etymolt-vc__badge { background: #d97706; color: #fff; }
+.etymolt-vc[data-verdict="ABANDON"] .etymolt-vc__badge { background: #dc2626; color: #fff; }
+
+.etymolt-vc__score {
+  font-size: 14px;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.etymolt-vc__name {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+  word-break: break-word;
+}
+
+.etymolt-vc__findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+.etymolt-vc__findings li {
+  padding-left: 16px;
+  position: relative;
+}
+.etymolt-vc__findings li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+.etymolt-vc__meta {
+  font-size: 12px;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+
+.etymolt-vc__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 10px;
+  margin-top: auto;
+  gap: 12px;
+}
+
+.etymolt-vc__verify {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+.etymolt-vc__verify:hover { text-decoration: underline; }
+
+.etymolt-vc__keyid {
+  color: #9ca3af;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 50%;
+}
+
+.etymolt-vc--compact { padding: 12px 16px; gap: 6px; }
+.etymolt-vc--compact .etymolt-vc__name { font-size: 16px; }
+.etymolt-vc--compact .etymolt-vc__findings { display: none; }

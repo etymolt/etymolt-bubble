@@ -1,0 +1,79 @@
+{
+  "id": "verdict_card",
+  "name": "Etymolt Verdict Card",
+  "display": "Etymolt Verdict Card",
+  "category": "Visual elements",
+  "description": "Renders an Etymolt verdict as a color-coded card (green PROCEED / amber PROCEED_STRATEGIC / red ABANDON). Takes either a verdict_id (fetched server-side) or a full verdict JSON string (from the Clear a name action). Includes a 'Verify this verdict' link to https://www.etymolt.com/verify.",
+  "support_id": true,
+  "has_reset_fn": true,
+  "container": false,
+  "default_dimensions": { "width": 480, "height": 260 },
+  "min_dimensions": { "width": 280, "height": 180 },
+  "fields": [
+    {
+      "name": "verdict_id",
+      "caption": "Verdict ID",
+      "editor": "DynamicValue",
+      "value": "text",
+      "rank": 1,
+      "optional": true,
+      "description": "Verdict ID (e.g. v_5506abc0d1e2f3). If provided, the card fetches the verdict from the public read-only endpoint. Ignored if 'Verdict JSON' is provided."
+    },
+    {
+      "name": "verdict_json",
+      "caption": "Verdict JSON",
+      "editor": "DynamicValue",
+      "value": "text",
+      "rank": 2,
+      "optional": true,
+      "description": "Full signed verdict envelope as a JSON string, typically piped from the 'Clear a name' action's 'Full verdict (JSON)' output. Takes precedence over Verdict ID."
+    },
+    {
+      "name": "show_signature",
+      "caption": "Show signature details",
+      "editor": "Checkbox",
+      "value": "boolean",
+      "rank": 3,
+      "default_val": true,
+      "description": "If true, renders a footer row with the signature key ID and a 'Verify this verdict' link."
+    },
+    {
+      "name": "show_findings",
+      "caption": "Show findings",
+      "editor": "Checkbox",
+      "value": "boolean",
+      "rank": 4,
+      "default_val": true,
+      "description": "If true, renders the top 3 findings as a bulleted list below the headline."
+    },
+    {
+      "name": "compact",
+      "caption": "Compact mode",
+      "editor": "Checkbox",
+      "value": "boolean",
+      "rank": 5,
+      "default_val": false,
+      "description": "Renders a shorter one-line-of-detail card. Useful in lists."
+    }
+  ],
+  "states": [
+    { "name": "verdict",          "caption": "Verdict",          "value": "text" },
+    { "name": "score",            "caption": "Score",            "value": "number" },
+    { "name": "verdict_id",       "caption": "Verdict ID",       "value": "text" },
+    { "name": "signature_key_id", "caption": "Signature key ID", "value": "text" },
+    { "name": "name",             "caption": "Name",             "value": "text" },
+    { "name": "issued_at",        "caption": "Issued at",        "value": "date" },
+    { "name": "valid_until",      "caption": "Valid until",      "value": "date" },
+    { "name": "verify_url",       "caption": "Verify URL",       "value": "text" },
+    { "name": "loaded",           "caption": "Loaded",           "value": "boolean" },
+    { "name": "error",            "caption": "Error message",    "value": "text" }
+  ],
+  "events": [
+    { "name": "verdict_loaded",   "caption": "Verdict loaded" },
+    { "name": "verify_clicked",   "caption": "Verify link clicked" },
+    { "name": "load_error",       "caption": "Load error" }
+  ],
+  "dependencies": {
+    "added_run_scripts": []
+  }
+}
